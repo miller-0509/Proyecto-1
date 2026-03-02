@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Página</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d0d0d;
+            --cream: #f5f0e8;
+            --accent: #c8a96e;
+            --muted: #555;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4rem;
+            border-bottom: 1px solid #222;
+            animation: fadeDown 0.8s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav ul a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        nav ul a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 81px);
+            position: relative;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 4rem;
+            animation: fadeLeft 1s 0.3s ease both;
+        }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--cream);
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            max-width: 400px;
+            line-height: 1.8;
+            opacity: 0.65;
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--bg);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: transform 0.3s, box-shadow 0.3s;
+            align-self: flex-start;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 169, 110, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            overflow: hidden;
+            animation: fadeRight 1s 0.5s ease both;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1200 0%, #2a1f00 50%, #0d0d0d 100%);
+            z-index: 0;
+        }
+
+        .geometric {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+        }
+
+        .ring-1 {
+            width: 300px;
+            height: 300px;
+            opacity: 0.3;
+            animation: spin 20s linear infinite;
+        }
+
+        .ring-2 {
+            width: 220px;
+            height: 220px;
+            opacity: 0.5;
+            border-style: dashed;
+            animation: spin 14s linear infinite reverse;
+        }
+
+        .ring-3 {
+            width: 120px;
+            height: 120px;
+            opacity: 0.9;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .9
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: .5
+            }
+        }
+
+        .center-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* CARDS */
+        .cards-section {
+            padding: 6rem 4rem;
+            animation: fadeUp 1s 0.7s ease both;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--accent);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 2.5rem 2rem;
+            transition: border-color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+        }
+
+        .card-num {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #222;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            color: var(--cream);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.55;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #222;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            opacity: 0.4;
+            letter-spacing: 0.1em;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes fadeLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes fadeRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media(max-width:768px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                min-height: 300px;
+            }
+
+            .hero-text,
+            .cards-section {
+                padding: 3rem 2rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Estudio</div>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Trabajo</a></li>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Bienvenido al estudio</p>
+            <h1>Diseño con <em>propósito</em> y forma</h1>
+            <p class="hero-desc">Creamos experiencias digitales que conectan con las personas a través de diseño
+                cuidadoso y
+                atención al detalle.</p>
+            <a href="#" class="btn">Explorar trabajo</a>
+        </div>
+        <div class="hero-visual">
+            <div class="geometric">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="center-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cards-section">
+        <h2 class="section-title">Servicios</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-num">01</div>
+                <h3>Diseño Web</h3>
+                <p>Interfaces modernas y funcionales que comunican tu identidad de marca con claridad.</p>
+            </div>
+            <div class="card">
+                <div class="card-num">02</div>
+                <h3>Identidad Visual</h3>
+                <p>Sistemas de marca cohesivos que perduran y resuenan con tu audiencia.</p>
+            </div>
+            <div class="card">
+                <div class="card-num">03</div>
+                <h3>Desarrollo</h3>
+                <p>Código limpio y rápido que hace realidad los diseños más exigentes.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2026 Estudio</span>
+        <span>Esto está en local</span>
+    </footer>
+
+</body>
+
+</html>
